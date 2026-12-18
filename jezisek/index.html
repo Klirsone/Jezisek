@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Jezisek</title>
+</head>
+<body>
+
+<div class="container">
+    <h1>Jezisek</h1>
+    <p>Vítejte na stránce Ježíška! Zde můžete najít informace o Ježíškovi a jeho tradicích.</p>
+    <button id="showMessageButton">Zobrazit zprávu</button>
+</div>
+    <div id="messageContainer">
+        <h2>Ježíšek je centrální postavou křesťanství.</h2>
+        <p>Některé tradice o Ježíškovi se liší, ale všechny ho považují za důležitou postavu.</p>
+        <p>Všechny rodiny ho ale považují za důležitou postavu vánoc, i když jsou různé možnosty jak si vlastnně ježíška předsttavit.
+        Jedna z nejdůležitějších věcí není jeho reálný vzhled, naopak pocit z jeho příchodu a přístupu, či emocionální vazby k vánocům.</p>
+    </div>
+
+    <div class="image-container">
+        <img src="assets/jezisek.png" alt="Jezisek" class="image">
+    </div>
+
+<section class="container">
+    <h2>Vánoční zajímavosti</h2>
+    <p id="fact">Víš, kdo nosí v Česku vánoční dárky?</p>
+    <button onclick="showRandomFact()">Další zajímavost</button>
+</section>
+
+<section class="container">
+    <h2>Odpočet do Vánoc</h2>
+    <p id="countdown"></p>
+</section>
+
+<section class="container">
+    <h2>Tradice na Štědrý večer</h2>
+    <p>
+        Po štědrovečerní večeři se rodina přesune ke stromečku.
+        Zazvonění zvonečku oznámí, že Ježíšek přinesl dárky.
+        Mezi další oblíbené tradice patří krájení jablka
+        nebo pouštění lodiček ze skořápek vlašských ořechů.
+    </p>
+</section>
+
+<script src="index.js"></script>
+</body>
+</html>

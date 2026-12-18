@@ -1,0 +1,254 @@
+/* Základ stránky */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #12392e;
+    --gold: #e8c879;
+    --cream: #fff4dc;
+    --red: #a52c3b;
+    --text: #e5eee7;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    text-align: center;
+    background:
+            radial-gradient(ellipse at 15% 10%, #245543 0%, transparent 45%),
+            radial-gradient(ellipse at 85% 65%, #193d35 0%, transparent 40%),
+            linear-gradient(160deg, #102d26, #081b18);
+    background-attachment: fixed;
+}
+
+/* Jemné sněhové vločky */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background-image:
+            radial-gradient(2px 2px at 30px 40px, #ffffffcc 50%, transparent),
+            radial-gradient(2px 2px at 100px 120px, #ffffff99 50%, transparent),
+            radial-gradient(1px 1px at 160px 70px, white 50%, transparent);
+    background-size: 190px 180px;
+    animation: snow 16s linear infinite;
+}
+
+body::after {
+    background-image:
+            radial-gradient(3px 3px at 60px 30px, #ffffff80 50%, transparent);
+    background-size: 260px 230px;
+    animation: snow 25s linear infinite;
+}
+
+@keyframes snow {
+    from { background-position: 0 0; }
+    to { background-position: 70px 460px; }
+}
+
+/* Hlavní uvítací část */
+body > .container:first-of-type {
+    padding: 48px 25px;
+    border: 1px solid var(--gold);
+    background:
+            radial-gradient(ellipse at top, #426548, transparent 70%),
+            linear-gradient(135deg, #173e30, #10291f);
+}
+
+body > .container:first-of-type::before {
+    content: "✦";
+    display: block;
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    color: var(--cream);
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px #e8c87955;
+    margin-bottom: 12px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 110px;
+    height: 2px;
+    margin: 15px auto 20px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Vánoční karty */
+.container,
+#messageContainer {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 22px auto;
+    padding: 30px;
+    border: 1px solid #e8c87955;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #1d4438, #122d26);
+    box-shadow:
+            0 12px 30px #00000035,
+            inset 0 1px 0 #ffffff12;
+}
+
+h2 {
+    color: var(--gold);
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: normal;
+    margin-bottom: 14px;
+}
+
+p {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 640px;
+    margin: 10px auto;
+    color: var(--text);
+}
+
+/* Tlačítka */
+button {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #281a0b;
+    background: linear-gradient(135deg, #ffe5a0, #d6ad53);
+    border: 1px solid #ffe6aa;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin-top: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #00000035;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 22px #e8c87944;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* Rozbalovací zpráva */
+#messageContainer {
+    border-left: 4px solid var(--gold);
+    text-align: left;
+}
+
+#messageContainer[hidden] {
+    display: none;
+}
+
+/* Obrázek Ježíška */
+.image-container {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 14px;
+}
+
+.image {
+    display: block;
+    width: min(100%, 400px);
+    height: auto;
+    margin: auto;
+    border-radius: 24px;
+    filter: drop-shadow(0 0 22px #e8c87933);
+    transition: transform 0.4s;
+}
+
+.image:hover {
+    transform: scale(1.025);
+}
+
+/* Vánoční zajímavosti */
+#fact {
+    padding: 16px;
+    background: #0c231b88;
+    border-radius: 14px;
+    color: var(--cream);
+    border: 1px dashed #e8c87966;
+}
+
+/* Odpočet */
+#countdown {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 14px;
+    background: #a52c3b;
+    color: #fff4dc;
+    font-weight: bold;
+    font-size: 21px;
+    box-shadow: 0 4px 16px #00000033;
+}
+
+/* Poslední karta s tradicemi */
+section.container:last-of-type {
+    border-top: 3px solid var(--gold);
+    margin-bottom: 40px;
+}
+
+/* Mobilní zařízení */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container,
+    #messageContainer {
+        padding: 22px 16px;
+        margin: 16px auto;
+        border-radius: 16px;
+    }
+
+    body > .container:first-of-type {
+        padding: 30px 16px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+/* Respektování omezených animací */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+
+    button,
+    .image {
+        transition: none;
+    }
+}
